@@ -1,0 +1,36 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const dateFmt = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<BaseLayout
+  title="Posts"
+  description="Blogging about tech, entrepreneurship and life"
+>
+  <h1>Posts</h1>
+  {
+    posts.map((post) => (
+      <article class="post-entry">
+        <h2>
+          <a href={`/blog/${post.id}`}>{post.data.title}</a>
+        </h2>
+        <div class="post-meta">
+          <time datetime={post.data.date.toISOString()}>
+            {dateFmt.format(post.data.date)}
+          </time>
+        </div>
+        {post.data.summary && <p>{post.data.summary}</p>}
+      </article>
+    ))
+  }
+</BaseLayout>
