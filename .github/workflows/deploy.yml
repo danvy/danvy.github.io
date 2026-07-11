@@ -79,8 +79,15 @@ jobs:
             git push origin "$TAG"
           fi
 
+  # Only ship a commit that carries its release tag. The tag job is skipped when
+  # the workflow is dispatched off main, which must not block the deploy.
   deploy:
-    needs: build
+    needs: [build, tag]
+    if: |
+      always()
+      && needs.build.result == 'success'
+      && needs.tag.result != 'failure'
+      && needs.tag.result != 'cancelled'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
