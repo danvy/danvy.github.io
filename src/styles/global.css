@@ -47,6 +47,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Reserve space for the scrollbar so the layout never shifts when it
+     appears/disappears between short and long pages.
+     https://dev.to/rashidshamloo/preventing-the-layout-shift-caused-by-scrollbars-2flp */
+  scrollbar-gutter: stable;
 }
 
 body {
